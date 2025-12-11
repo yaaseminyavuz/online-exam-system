@@ -32,6 +32,11 @@ public class LoginPanel extends JPanel {
         JButton loginButton = new JButton("Log In");
         JButton registerButton = new JButton("Create Account");
 
+        // NEW BUTTON ↓
+        JButton continueButton = new JButton("Continue Without Login");
+        continueButton.setPreferredSize(new Dimension(180, 28));
+
+
         // title
         gbc.gridx = 0;
         gbc.gridy = 0;
@@ -64,6 +69,12 @@ public class LoginPanel extends JPanel {
         buttonPanel.add(registerButton);
         add(buttonPanel, gbc);
 
+        // NEW BUTTON PLACEMENT ↓
+        gbc.gridy = 4;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        add(continueButton, gbc);
+
         // LOGIN action
         loginButton.addActionListener(e -> {
             String email = emailField.getText().trim();
@@ -80,7 +91,7 @@ public class LoginPanel extends JPanel {
             Map<String, String> users = context.getUsers();
             if (users.containsKey(email) && users.get(email).equals(password)) {
                 context.setCurrentUserEmail(email);
-                context.setLastLoggedInEmail(email); // REMEMBER ME
+                context.setLastLoggedInEmail(email);
                 navigator.showScreen(MainFrame.SCREEN_MENU);
             } else {
                 JOptionPane.showMessageDialog(this,
@@ -93,6 +104,11 @@ public class LoginPanel extends JPanel {
         // CREATE ACCOUNT action
         registerButton.addActionListener(e ->
                 navigator.showScreen(MainFrame.SCREEN_REGISTER)
+        );
+
+        // NEW ACTION — NO LOGIN REQUIRED ↓
+        continueButton.addActionListener(e ->
+                navigator.showScreen(MainFrame.SCREEN_MENU)
         );
     }
 }

@@ -13,6 +13,7 @@ public class MainFrame extends JFrame implements ScreenNavigator {
     public static final String SCREEN_RESULTS          = "results";
     public static final String SCREEN_EDIT_QUIZ        = "editQuiz";
     public static final String SCREEN_REGISTER         = "register";
+    public static final String SCREEN_CREATE_TITLE     = "createTitle"; // ✅ title screen
 
     private final AppContext context;
     private final CardLayout cardLayout;
@@ -26,6 +27,9 @@ public class MainFrame extends JFrame implements ScreenNavigator {
     private final QuizResultPanel quizResultPanel;
     private final EditQuizPanel editQuizPanel;
     private final CreateAccountPanel createAccountPanel;
+
+    // ✅ YENİ: Quiz başlığı ekranı alanı
+    private final CreateQuizTitlePanel createQuizTitlePanel;
 
     public MainFrame(AppContext context) {
         super("Online Exam System");
@@ -44,6 +48,9 @@ public class MainFrame extends JFrame implements ScreenNavigator {
         editQuizPanel = new EditQuizPanel(context, this);
         createAccountPanel = new CreateAccountPanel(context, this);
 
+        // ✅ YENİ: CreateQuizTitlePanel’i oluştur
+        createQuizTitlePanel = new CreateQuizTitlePanel(context, this);
+
         // CardLayout'a ekle
         cardPanel.add(loginPanel, SCREEN_LOGIN);
         cardPanel.add(menuPanel, SCREEN_MENU);
@@ -53,6 +60,9 @@ public class MainFrame extends JFrame implements ScreenNavigator {
         cardPanel.add(quizResultPanel, SCREEN_RESULTS);
         cardPanel.add(editQuizPanel, SCREEN_EDIT_QUIZ);
         cardPanel.add(createAccountPanel, SCREEN_REGISTER);
+
+        // ✅ YENİ: Title ekranını da CardLayout’a ekliyoruz
+        cardPanel.add(createQuizTitlePanel, SCREEN_CREATE_TITLE);
 
         setContentPane(cardPanel);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

@@ -54,8 +54,9 @@ public class MenuPanel extends JPanel {
         add(logoutButton, gbc);
 
         createQuizButton.addActionListener(e ->
-                navigator.showScreen(MainFrame.SCREEN_CREATE_QUESTIONS)
+                navigator.showScreen(MainFrame.SCREEN_CREATE_TITLE)
         );
+
 
 
         joinQuizButton.addActionListener(e ->
