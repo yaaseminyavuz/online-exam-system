@@ -1,0 +1,11 @@
+Quiz Name:"w"
+Author:"yaaseminyavuz@example.com"
+
+Q:"2"
+A:"a"
+B:"b"
+C:"c"
+D:"d"
+ans:"b"
+T:"30"
+
